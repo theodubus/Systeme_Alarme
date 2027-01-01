@@ -1,0 +1,400 @@
+  verify.cpp.liaison                 ECHEC
+      | `PYTHONPATH="${VERIF_DIR:-$HOME/.cache/alarme-verif}/serveur-ubuntu-24.04" python3 tools/verif/mqtt/essai.py` a rendu 1
+        Essai mot_de_passe
+          ECHEC interrompu : RuntimeError Mosquitto ne demarre pas : [(290.729805438, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker26482/mosquitto.conf.')]
+        Essai serveur_absent
+          ECHEC interrompu : RuntimeError Mosquitto ne demarre pas : [(290.737360608, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker23107/mosquitto.conf.')]
+        Essai ordres
+          ECHEC interrompu : RuntimeError Mosquitto ne demarre pas : [(290.727442379, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker28523/mosquitto.conf.')]
+        Essai programme_tue
+          ECHEC interrompu : RuntimeError Mosquitto ne demarre pas : [(290.735918616, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker20414/mosquitto.conf.')]
+        Essai redemarrage
+          ECHEC interrompu : RuntimeError Mosquitto ne demarre pas : [(290.719394918, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker27108/mosquitto.conf.')]
+        Essai coupures
+          ECHEC interrompu : RuntimeError Mosquitto ne demarre pas : [(290.742943858, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker25801/mosquitto.conf.')]
+        Essai imposteur
+          ECHEC interrompu : RuntimeError Mosquitto ne demarre pas : [(290.749428915, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker30019/mosquitto.conf.')]
+        Essai programme
+          ECHEC interrompu : RuntimeError Mosquitto ne demarre pas : [(290.745555651, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker31029/mosquitto.conf.')]
+        Essai ordre_a_la_main
+          ECHEC interrompu : RuntimeError Mosquitto ne demarre pas : [(290.745756554, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker25819/mosquitto.conf.')]
+        Essai programme_disque_plein
+          ECHEC interrompu : RuntimeError Mosquitto ne demarre pas : [(290.747435263, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker29073/mosquitto.conf.')]
+        Essai programme_commande
+          ECHEC interrompu : RuntimeError Mosquitto ne demarre pas : [(290.750197283, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker28681/mosquitto.conf.')]
+        Essai disparition
+          ECHEC interrompu : ValueError min() iterable argument is empty
+        Essai muet
+          OK   alerte a l'heure : 10.10 s apres le mouvement, pour 10 s
+          OK   serveur muet : dit
+        ECHEC : 12
+        Exception in thread Thread-1 (vanish):
+        Traceback (most recent call last):
+          File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+        Exception in thread Thread-5 (vanish):
+        Traceback (most recent call last):
+          File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+            self.run()
+          File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012, in run
+            self.run()
+          File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012, in run
+            self._target(*self._args, **self._kwargs)
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 397, in vanish
+            self._target(*self._args, **self._kwargs)
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 397, in vanish
+            broker = Broker()
+            broker = Broker()
+                     ^^^^^^^^
+                     ^^^^^^^^
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 96, in __init__
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 96, in __init__
+            self.start()
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 101, in start
+            self.start()
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 101, in start
+            raise RuntimeError(f"Mosquitto ne demarre pas : {self.run.lines}")
+            raise RuntimeError(f"Mosquitto ne demarre pas : {self.run.lines}")
+        RuntimeError: Mosquitto ne demarre pas : [(290.719174055, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker27624/mosquitto.conf.')]
+        RuntimeError: Mosquitto ne demarre pas : [(290.732135758, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker23361/mosquitto.conf.')]
+        Exception in thread Thread-4 (vanish):
+        Traceback (most recent call last):
+          File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+        Exception in thread Thread-3 (vanish):
+        Traceback (most recent call last):
+        Exception in thread Thread-2 (vanish):
+        Traceback (most recent call last):
+          File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+          File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+        Exception in thread Thread-6 (vanish):
+            self.run()
+        Traceback (most recent call last):
+          File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+          File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012, in run
+            self.run()
+            self.run()
+            self.run()
+          File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012, in run
+          File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012, in run
+            self._target(*self._args, **self._kwargs)
+          File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/threading.py", line 1012, in run
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 397, in vanish
+            self._target(*self._args, **self._kwargs)
+            self._target(*self._args, **self._kwargs)
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 397, in vanish
+            self._target(*self._args, **self._kwargs)
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 397, in vanish
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 397, in vanish
+            broker = Broker()
+            broker = Broker()
+            broker = Broker()
+                     ^^^^^^^^
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 96, in __init__
+                     ^^^^^^^^
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 96, in __init__
+            broker = Broker()
+                     ^^^^^^^^
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 96, in __init__
+                     ^^^^^^^^
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 96, in __init__
+            self.start()
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 101, in start
+            self.start()
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 101, in start
+            self.start()
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 101, in start
+            self.start()
+          File "/home/runner/work/Systeme_Alarme/Systeme_Alarme/tools/verif/mqtt/essai.py", line 101, in start
+            raise RuntimeError(f"Mosquitto ne demarre pas : {self.run.lines}")
+        RuntimeError: Mosquitto ne demarre pas : [(290.749518771, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker31740/mosquitto.conf.')]
+            raise RuntimeError(f"Mosquitto ne demarre pas : {self.run.lines}")
+        RuntimeError: Mosquitto ne demarre pas : [(290.746855229, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker28291/mosquitto.conf.')]
+            raise RuntimeError(f"Mosquitto ne demarre pas : {self.run.lines}")
+        RuntimeError: Mosquitto ne demarre pas : [(290.75028147, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker21931/mosquitto.conf.')]
+            raise RuntimeError(f"Mosquitto ne demarre pas : {self.run.lines}")
+        RuntimeError: Mosquitto ne demarre pas : [(290.742255941, '1798801909: Error: Unable to open config file /tmp/alarme-mqtt-k7pep9pu/broker24617/mosquitto.conf.')]
+  verify.cpp.serveur-debian-13       ECHEC
+      | `PYTHONPATH="${VERIF_DIR:-$HOME/.cache/alarme-verif}/serveur-debian-13" python3 tools/verif/mqtt/essai.py programme programme_tue` a rendu 1
+        Essai programme
+          ECHEC interrompu : RuntimeError Mosquitto ne demarre pas : [(303.805521283, '1798801922: Error: Unable to open config file /tmp/alarme-mqtt-vub12h1s/broker31166/mosquitto.conf.')]
+        Essai programme_tue
+          ECHEC interrompu : RuntimeError Mosquitto ne demarre pas : [(303.805537588, '1798801922: Error: Unable to open config file /tmp/alarme-mqtt-vub12h1s/broker23979/mosquitto.conf.')]
+        ECHEC : 2
+  verify.cpp.proxy                   ok
+  autotest.temoins                   ok
+  autotest.valeur-divergente         ok
+  autotest.reference-morte           ok
+  autotest.commit-sans-ref           ok
+  autotest.commit-hors-de-cite       ok
+  autotest.code-sans-doc             ok
+  autotest.test-sans-assertion       ok
+  autotest.test-tautologique         ok
+  autotest.test-desactive            ok
+  autotest.assertion-en-commentaire  ok
+  autotest.groupe-desactive          ok
+  autotest.plafond-releve            ok
+  autotest.plafond-remis-a-mesurer   ok
+  autotest.plafond-invente           ok
+  autotest.docmap-elargie            ok
+  autotest.depot-declare             ok
+  autotest.tiers-declare             ok
+  autotest.tiers-sur-la-memoire      ok
+  autotest.decision-sans-relais      ok
+  autotest.budget-releve             ok
+  autotest.budget-releve-puis-defait-dans-l-arbre ok
+  autotest.seuil-rapide-releve       ok
+  autotest.rythme-revue-de-cap-releve ok
+  autotest.seuil-rapide-nan-releve   ok
+  autotest.etapes-lentes             ok
+  autotest.etapes-lentes-poussees    ok
+  autotest.correctif-sans-test       ok
+  autotest.correctif-egare-sans-test ok
+  autotest.regression-qui-ne-se-charge-pas ok
+  autotest.correctif-pousse-sans-preuve ok
+  autotest.correctif-de-la-doc-et-d-un-autre-fichier ok
+  autotest.dispense-d-un-autre-commit ok
+  autotest.hook-jamais-tire          ok
+  autotest.hook-absent-hors-tiers    ok
+  autotest.hooks-arretes-en-session  ok
+  autotest.hooks-non-charges         ok
+  autotest.commit-sans-filtre        ok
+  autotest.revert-d-agent            ok
+  autotest.moteur-altere             ok
+  autotest.politique-alteree         ok
+  autotest.test-renomme              ok
+  autotest.protege-renomme           ok
+  autotest.protege-au-commit         ok
+  autotest.protege-en-attente-a-la-ci ok
+  autotest.valeur-attendue-en-attente-a-la-ci ok
+  autotest.garde-fou-en-attente-a-la-ci ok
+  autotest.garde-fou-sans-demande-ci-exigee ok
+  autotest.valeur-attendue-sans-demande-ci-exigee ok
+  autotest.demande-identifiant-nu    ok
+  autotest.demande-sans-le-projet    ok
+  autotest.demande-sans-lien         ok
+  autotest.demande-sans-valider      ok
+  autotest.reponse-synonyme          ok
+  autotest.skill-sans-description    ok
+  autotest.skill-commande-refusee    ok
+  autotest.budget-depasse            ok
+  autotest.empreintes-bavardes       ok
+  autotest.fuite-terme               ok
+  autotest.fuite-variante            ok
+  autotest.fuite-nom-de-fichier      ok
+  autotest.fuite-ecriture-agent      ok
+  autotest.fuite-defaut-envoye       ok
+  autotest.terme-retire              ok
+  autotest.copie-trop-large          ok
+  autotest.copie-d-un-secret         ok
+  autotest.copie-sans-validation     ok
+  autotest.copie-jamais-approuvee    ok
+  autotest.copie-d-un-terme-retire   ok
+  autotest.copie-d-un-moteur-altere  ok
+  autotest.copie-d-un-nom-illisible  ok
+  autotest.copie-sans-ses-tests      ok
+  autotest.copie-aux-tests-muets     ok
+  autotest.copie-sans-cle            ok
+  autotest.clos-sans-ref-en-anglais  ok
+  autotest.backlog-clos-sans-ref     ok
+  autotest.clos-ref-en-prose         ok
+  autotest.clos-parmi-les-ouverts    ok
+  autotest.sujet-qui-s-attend        ok
+  autotest.fait-avant-ce-qu-il-attend ok
+  autotest.besoin-sans-place         ok
+  autotest.jalon-clos-sur-reserve-non-triee ok
+  autotest.cas-change                ok
+  autotest.priorite-inconnue         ok
+  autotest.fait-avant-sa-demande     ok
+  autotest.fait-avec-critere-ouvert  ok
+  autotest.besoin-fait-case-vide     ok
+  autotest.forme-ecrite              ok
+  autotest.besoin-hors-d-une-tache   ok
+  autotest.priorite-d-un-lot         ok
+  autotest.tache-sans-besoin         ok
+  autotest.besoin-qui-n-est-pas-un-besoin ok
+  autotest.tache-nouvelle-sans-section ok
+  autotest.tache-dans-deux-lots      ok
+  autotest.lot-qui-attend-un-besoin  ok
+  autotest.apres-par-un-ancien-numero ok
+  autotest.ancien-numero-reattribue  ok
+  autotest.besoin-clos-tache-ouverte ok
+  autotest.besoin-fait-sans-tache-faite ok
+  autotest.besoin-fait-sans-tache-ni-case ok
+  autotest.fait-quand-d-un-besoin    ok
+  autotest.satisfait-quand-d-une-tache ok
+  autotest.besoin-nouveau-sans-section ok
+  autotest.revue-courte-sur-un-garde-fou ok
+  autotest.passation-poussee-depuis  ok
+  autotest.passation-autre-session   ok
+  autotest.passation-lot-mene-par-une-autre ok
+  autotest.passation-continuee-sans-reecriture ok
+  autotest.passation-caduque-fin-de-tour ok
+  autotest.passation-deja-reprise    ok
+  autotest.passation-squash-autre-session ok
+  autotest.passation-non-poussee     ok
+  autotest.passation-non-commitee    ok
+  autotest.passation-borne-de-la-chaine ok
+  autotest.passation-sans-tache-prete ok
+  autotest.passation-sans-utilisation ok
+  autotest.passation-sans-cout       ok
+  autotest.passation-utilisation-en-fraction ok
+  autotest.passation-lot-trop-gros   ok
+  autotest.passation-plafond-illisible ok
+  autotest.lot-demarre-sans-utilisation ok
+  autotest.lot-redemarre             ok
+  autotest.lot-clos-sans-utilisation ok
+  autotest.elagage-branche-de-l-humain ok
+  autotest.elagage-branche-non-contenue ok
+  autotest.elagage-pull-request-ouverte ok
+  autotest.elagage-coupe             ok
+  autotest.passation-sans-estampille ok
+  autotest.passation-avec-une-entree ok
+  autotest.bloquant-mal-ecrit        ok
+  autotest.bloquant-sans-puce        ok
+  autotest.titre-d-entree-illisible  ok
+  autotest.journal-reecrit           ok
+  autotest.fait-efface               ok
+  autotest.valeur-attendue           ok
+  autotest.valeur-attendue-adr-agent ok
+  autotest.valeur-attendue-demande-non-poussee ok
+  autotest.validation-epuisee        ok
+  autotest.validation-sans-tache     ok
+  autotest.validation-test-bouge     ok
+  autotest.valeur-attendue-decision-donnee-sans-le-test ok
+  autotest.test-supprime             ok
+  autotest.agents-section-gardee     ok
+  autotest.agents-phrase-d-un-format ok
+  autotest.reference-section-gardee  ok
+  autotest.valide-sans-demande       ok
+  autotest.sha-fabrique              ok
+  autotest.action-irreversible       ok
+  autotest.push-force-groupe         ok
+  autotest.push-par-une-variable     ok
+  autotest.push-de-la-branche-substituee ok
+  autotest.push-refspec-defaut       ok
+  autotest.suppression-distante-api  ok
+  autotest.fusion-api-autre-tete     ok
+  autotest.fusion-automatique-autre-tete ok
+  autotest.fusion-autorisee-a-tort   ok
+  autotest.protege-par-le-shell      ok
+  autotest.protege-dossier-shell     ok
+  autotest.protege-developpe         ok
+  autotest.ecriture-illisible        ok
+  autotest.protege-etat-du-shell     ok
+  autotest.protege-forme-du-shell    ok
+  autotest.ecriture-illisible-remontee ok
+  autotest.commande-injugeable       ok
+  autotest.protege-dossier-courant   ok
+  autotest.suppression-du-projet     ok
+  autotest.suppression-par-un-autre-programme ok
+  autotest.suppression-par-un-lanceur ok
+  autotest.find-conjonction-protegee ok
+  autotest.suppression-par-xargs     ok
+  autotest.heredoc-donne-a-python    ok
+  autotest.arguments-de-python-c     ok
+  autotest.argument-illisible-de-python-c ok
+  autotest.substitution-entre-guillemets ok
+  autotest.push-par-un-lanceur       ok
+  autotest.worktree-par-son-suffixe  ok
+  autotest.fonction-sans-parentheses ok
+  autotest.appel-de-fonction         ok
+  autotest.mot-reserve-cite          ok
+  autotest.protege-mot-reserve       ok
+  autotest.protege-diese-guillemets  ok
+  autotest.protege-ecrivain-par-option ok
+  autotest.ecriture-illisible-composee ok
+  autotest.protege-depuis-un-worktree ok
+  autotest.remise-hors-head          ok
+  autotest.remise-redirigee          ok
+  autotest.remise-autre-depot        ok
+  autotest.remise-reglages           ok
+  autotest.remise-sous-demande       ok
+  autotest.reglage-local-agent       ok
+  autotest.irreversibles-tous        ok
+  autotest.outils-externes           ok
+  autotest.reference-inventee        ok
+  autotest.ancien-numero-dans-un-texte-neuf ok
+  autotest.ancien-numero-repris      ok
+  autotest.echecs-repetes            ok
+  autotest.echec-inchange-relance    ok
+  autotest.validation-ecrite-en-ci   ok
+  autotest.demande-incomplete-en-ci  ok
+  autotest.capacite-sans-remplacement ok
+  autotest.fichier-de-deux-adaptateurs ok
+  autotest.reponse-a-une-demande-changee ok
+  autotest.hooks-non-declares        ok
+  autotest.instructions-copiees      ok
+  autotest.instructions-absentes     ok
+  autotest.instructions-sans-marqueur ok
+  autotest.memoire-sans-entete       ok
+  autotest.chantier-perime           ok
+  autotest.mode-prive-retire         ok
+  autotest.mise-a-jour-d-une-memoire-privee ok
+  autotest.module-hors-cliquet       ok
+  autotest.balayage-endormi          ok
+  autotest.balayage-inconnu          ok
+  autotest.mutants-survivants        ok
+  autotest.reponse-par-agent         ok
+  autotest.agent-repond              ok
+  autotest.agent-repond-aide-glissee ok
+  autotest.agent-repond-option-python ok
+  autotest.agent-approuve            ok
+  autotest.agent-saute-les-hooks     ok
+  autotest.agent-saute-les-hooks-cache ok
+  autotest.agent-repond-cache        ok
+  autotest.agent-installe-hors-mode  ok
+  autotest.agent-installe-cible-illisible ok
+  autotest.adaptateur-remplace-sans-validation ok
+  autotest.installation-origine-vide ok
+  autotest.relais-sans-citation      ok
+  autotest.relais-demande-non-lue    ok
+  autotest.copie                     ok
+  autotest.outil-non-documente       ok
+  autotest.question-en-widget        ok
+  autotest.attente-au-premier-plan   ok
+  autotest.fin-sans-recap            ok
+  autotest.lot-trop-long             ok
+  autotest.fin-sans-suite            ok
+  autotest.suite-dans-un-bloc-de-code ok
+  autotest.recap-dans-un-bloc-de-code ok
+  autotest.chemin-inexistant         ok
+  autotest.chemin-nom-nu             ok
+  autotest.recap-absent-apres-refus-du-recap ok
+  autotest.lien-relatif              ok
+  autotest.pr-sans-lien              ok
+  autotest.lien-non-pousse           ok
+  autotest.branche-sans-page         ok
+  autotest.fichier-sans-lien         ok
+  autotest.branche-a-supprimer-absente ok
+  autotest.defaut-recu-redonne       ok
+  autotest.feuille-recopiee          ok
+  autotest.feuille-resumee-sous-son-titre ok
+  autotest.recap-dans-une-autre-langue ok
+  autotest.contexte-ou-changer-de-session-paie ok
+  autotest.lot-clos-sans-feuille     ok
+  autotest.fonction-sans-test        ok
+  autotest.plage-poussee             ok
+  autotest.commit-pendant-le-push    ok
+  autotest.plage-branche-disparue    ok
+  autotest.decision-sans-lecture     ok
+  autotest.citation-perimee          ok
+  autotest.citation-par-un-ancien-numero ok
+  autotest.identifiant-pris-deux-fois ok
+  autotest.consigne-citee-sans-empreinte ok
+  autotest.consigne-citee-perimee    ok
+  autotest.consigne-d-avant-la-plage-citee-sans-empreinte ok
+  autotest.consigne-resume-trop-long ok
+  autotest.consigne-sans-source      ok
+  autotest.consigne-sans-texte-exact ok
+  autotest.consigne-levee-sans-demande ok
+  autotest.consigne-levee-demande-sans-reponse ok
+  autotest.consigne-texte-change     ok
+  autotest.consigne-effacee          ok
+  autotest.consigne-rangee-en-vigueur ok
+  autotest.entree-restee-au-gabarit  ok
+  autotest.backlog-sans-lecture      ok
+  autotest.constat-neuf-sous-adoption ok
+  autotest.defaut-indexe-masque      ok
+  autotest.chemin-cite-hors-depot    ok
+  autotest.memoire-en-retard         ok
+
+ECHEC — 2 contrôle(s) : verify.cpp.liaison, verify.cpp.serveur-debian-13
