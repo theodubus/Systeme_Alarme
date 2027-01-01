@@ -1,0 +1,153 @@
+  … verify.python.lint : python3 -m compileall -q -x '(^|/)(\.git|\.venv|venv|node_modules)/' . — 0,2 s
+  … verify.python.tests : python3 -m unittest discover -s tests -t . -q — 2,5 s
+  … verify.cpp.build : python3 tools/verif/cpp/verifie.py firmware — 66,3 s
+  … verify.cpp.tests : python3 tools/verif/cpp/verifie.py tests — 8,1 s
+  … verify.cpp.banc : tools/verif/host-b10/run.sh — 8,6 s
+  … verify.cpp.guide : python3 tools/verif/essais/verifie_guide.py — 0,1 s
+  … verify.cpp.liaison : PYTHONPATH="${VERIF_DIR:-$HOME/.cache/alarme-verif}/serveur-ubuntu-24.04" python3 tools/verif/mqtt/essai.py — 47,7 s
+  … verify.cpp.serveur-debian-13 : PYTHONPATH="${VERIF_DIR:-$HOME/.cache/alarme-verif}/serveur-debian-13" python3 tools/verif/mqtt/essai.py programme programme_tue — 15,7 s
+  … verify.cpp.proxy : V="${VERIF_DIR:-$HOME/.cache/alarme-verif}" && PYTHONPATH="$V/serveur-ubuntu-24.04" python3 tools/verif/proxy/essai.py "$V/caddy-2.6.2/caddy" "$V/caddy-2.10.2/caddy" — 19,4 s
+  … total des étapes lancées : 168,7 s
+auto-test du socle non joué : ce moteur a déjà passé dans la copie
+socle 0.7.4 — étapes de la copie publique
+
+  verify.python.format               indisponible
+      ? capacité absente : aucun formateur dans la bibliothèque standard ; un projet qui adopte ruff ou black le déclare ici — remplacement : relecture du diff, et `lint` (compilation de chaque fichier)
+  verify.python.lint                 ok
+  verify.python.build                indisponible
+      ? capacité absente : langage interprété : pas de compilation séparée — remplacement : capacité `lint` (compileall)
+  verify.python.tests                ok
+  verify.cpp.format                  indisponible
+      ? capacité absente : aucun style C++ écrit pour ce projet — remplacement : relecture du diff
+  verify.cpp.lint                    indisponible
+      ? capacité absente : aucun analyseur C++ dans ce projet — remplacement : `tests`, `banc` et `liaison`, compilés avec -Wall -Wextra ; `banc` passe aussi sous ThreadSanitizer
+  verify.cpp.build                   ok
+  verify.cpp.tests                   ECHEC
+      | `python3 tools/verif/cpp/verifie.py tests` a rendu 1
+        test/test_web_access/test_main.cpp:213: test_un_mot_de_passe_vide_n_ouvre_rien	[PASSED]
+        test/test_web_access/test_main.cpp:214: test_le_meme_mot_de_passe_deux_fois_vaut_partout	[PASSED]
+        test/test_web_access/test_main.cpp:215: test_la_session_survit_a_un_redemarrage	[PASSED]
+        test/test_web_access/test_main.cpp:216: test_changer_un_mot_de_passe_ne_perime_que_ses_sessions	[PASSED]
+        test/test_web_access/test_main.cpp:217: test_un_jeton_change_n_ouvre_rien	[PASSED]
+        test/test_web_access/test_main.cpp:218: test_chaque_connexion_a_son_jeton	[PASSED]
+        test/test_web_access/test_main.cpp:219: test_sans_cle_ni_signature_rien_ne_s_ouvre	[PASSED]
+        test/test_web_access/test_main.cpp:220: test_cinq_essais_puis_un_par_minute	[PASSED]
+        test/test_web_access/test_main.cpp:221: test_une_adresse_n_en_freine_pas_une_autre	[PASSED]
+        test/test_web_access/test_main.cpp:222: test_en_tout_trente_puis_deux_par_minute	[PASSED]
+        test/test_web_access/test_main.cpp:223: test_un_redemarrage_ne_rend_pas_d_essais	[PASSED]
+        test/test_web_access/test_main.cpp:224: test_une_horloge_repartie_de_zero_n_enferme_personne	[PASSED]
+        test/test_web_access/test_main.cpp:225: test_une_memoire_abimee_repart_d_une_reserve_pleine	[PASSED]
+        -------------- native:test_web_access [PASSED] Took 0.62 seconds --------------
+        
+        Processing test_server_link in native environment
+        --------------------------------------------------------------------------------
+        Building...
+        Testing...
+        test/test_server_link/test_main.cpp:402: test_un_ordre_bien_signe_agit_une_fois	[PASSED]
+        test/test_server_link/test_main.cpp:403: test_deux_ordres_sur_le_meme_defi_ont_chacun_leur_reponse	[PASSED]
+        test/test_server_link/test_main.cpp:404: test_un_ordre_retenu_plus_de_20_s_est_perime	[PASSED]
+        test/test_server_link/test_main.cpp:405: test_une_reconnexion_perime_les_ordres_d_avant	[PASSED]
+        test/test_server_link/test_main.cpp:406: test_un_ordre_faux_est_refuse_sans_changer_le_defi	[PASSED]
+        test/test_server_link/test_main.cpp:407: test_un_ordre_mal_forme_est_refuse	[PASSED]
+        test/test_server_link/test_main.cpp:408: test_une_action_inconnue_ne_consomme_pas_le_defi	[PASSED]
+        test/test_server_link/test_main.cpp:409: test_un_ordre_signe_regle_les_deux_delais_une_fois	[PASSED]
+        test/test_server_link/test_main.cpp:410: test_un_delai_hors_bornes_est_refuse_et_le_dit	[PASSED]
+        test/test_server_link/test_main.cpp:411: test_des_delais_mal_ecrits_ne_reglent_rien	[PASSED]
+        test/test_server_link/test_main.cpp:412: test_sans_cle_aucun_ordre_mais_l_etat_sort	[PASSED]
+        test/test_server_link/test_main.cpp:413: test_nom_de_chaque_resultat	[PASSED]
+        test/test_server_link/test_main.cpp:414: test_les_messages_les_plus_longs_ne_sont_pas_coupes	[PASSED]
+        test/test_server_link/test_main.cpp:415: test_a_la_connexion_s_abonne_puis_se_dit_en_ligne_puis_donne_l_etat	[PASSED]
+        test/test_server_link/test_main.cpp:416: test_l_etat_part_a_chaque_changement_et_toutes_les_20_s	[PASSED]
+        test/test_server_link/test_main.cpp:417: test_un_etat_qui_n_est_pas_parti_repart	[PASSED]
+        test/test_server_link/test_main.cpp:418: test_l_heure_inconnue_se_dit	[PASSED]
+        test/test_server_link/test_main.cpp:419: test_les_evenements_partent_un_a_un_dans_l_ordre	[PASSED]
+        test/test_server_link/test_main.cpp:420: test_sans_accuse_l_evenement_reste_et_repart_avec_le_meme_id	[PASSED]
+        test/test_server_link/test_main.cpp:421: test_un_redemarrage_garde_l_evenement_et_son_id	[PASSED]
+        test/test_server_link/test_main.cpp:422: test_trop_d_evenements_sans_broker_un_trou_dit_la_perte	[PASSED]
+        test/test_server_link/test_main.cpp:423: test_un_evenement_sans_date_part_avec_son_age_ou_sa_date_retrouvee	[PASSED]
+        -------------- native:test_server_link [PASSED] Took 0.75 seconds --------------
+        
+        Processing test_alarm in native environment
+        --------------------------------------------------------------------------------
+        Building...
+        Testing...
+        test/test_alarm/test_main.cpp:625: test_premier_demarrage_desarme	[PASSED]
+        test/test_alarm/test_main.cpp:626: test_nom_de_chaque_etat	[PASSED]
+        test/test_alarm/test_main.cpp:627: test_etat_sauvegarde_restaure_sans_reecriture	[PASSED]
+        test/test_alarm/test_main.cpp:628: test_valeur_sauvegardee_inconnue_ignoree	[PASSED]
+        test/test_alarm/test_main.cpp:629: test_delai_entree_restaure_relance_en_entier	[PASSED]
+        test/test_alarm/test_main.cpp:630: test_armer_depuis_desarme	[PASSED]
+        test/test_alarm/test_main.cpp:631: test_armer_sans_effet_hors_desarme	[PASSED]
+        test/test_alarm/test_main.cpp:632: test_desarmer_depuis_arme	[PASSED]
+        test/test_alarm/test_main.cpp:633: test_desarmer_pendant_delai_entree	[PASSED]
+        test/test_alarm/test_main.cpp:634: test_desarmer_en_alerte	[PASSED]
+        test/test_alarm/test_main.cpp:635: test_desarmer_sans_effet_si_desarme	[PASSED]
+        test/test_alarm/test_main.cpp:636: test_mouvement_ignore_si_desarme	[PASSED]
+        test/test_alarm/test_main.cpp:637: test_mouvement_arme_lance_le_delai	[PASSED]
+        test/test_alarm/test_main.cpp:638: test_alerte_au_bout_du_delai	[PASSED]
+        test/test_alarm/test_main.cpp:639: test_fin_du_mouvement_n_arrete_pas_le_delai	[PASSED]
+        test/test_alarm/test_main.cpp:640: test_alerte_reste_en_alerte	[PASSED]
+        test/test_alarm/test_main.cpp:641: test_compte_a_rebours	[PASSED]
+        test/test_alarm/test_main.cpp:642: test_delai_au_passage_de_millis_par_zero	[PASSED]
+        test/test_alarm/test_main.cpp:643: test_aucune_ecriture_sans_changement_d_etat	[PASSED]
+        test/test_alarm/test_main.cpp:644: test_sortie_active_en_alerte_seulement	[PASSED]
+        test/test_alarm/test_main.cpp:645: test_sortie_active_des_le_passage_en_alerte	[PASSED]
+        test/test_alarm/test_main.cpp:646: test_sortie_restauree_au_demarrage	[PASSED]
+        test/test_alarm/test_main.cpp:647: test_sortie_coupee_juste_apres_desarmement	[PASSED]
+        test/test_alarm/test_main.cpp:648: test_sortie_coupee_si_desarme_rearme_et_mouvement	[PASSED]
+        test/test_alarm/test_main.cpp:649: test_sortie_commandee_a_chaque_tour	[PASSED]
+        test/test_alarm/test_main.cpp:650: test_delais_par_defaut	[PASSED]
+        test/test_alarm/test_main.cpp:651: test_armer_lance_le_delai_de_sortie	[PASSED]
+        test/test_alarm/test_main.cpp:652: test_mouvement_ignore_pendant_le_delai_de_sortie	[PASSED]
+        test/test_alarm/test_main.cpp:653: test_mouvement_apres_le_delai_de_sortie_lance_celui_d_entree	[PASSED]
+        test/test_alarm/test_main.cpp:654: test_mouvement_qui_dure_a_la_fin_du_delai_de_sortie	[PASSED]
+        test/test_alarm/test_main.cpp:655: test_desarmer_pendant_le_delai_de_sortie	[PASSED]
+        test/test_alarm/test_main.cpp:656: test_armer_de_nouveau_ne_prolonge_pas_le_delai_de_sortie	[PASSED]
+        test/test_alarm/test_main.cpp:657: test_redemarrage_pendant_le_delai_de_sortie	[PASSED]
+        test/test_alarm/test_main.cpp:658: test_delai_de_sortie_au_passage_de_millis_par_zero	[PASSED]
+        test/test_alarm/test_main.cpp:659: test_delais_regles_gardes_apres_un_redemarrage	[PASSED]
+        test/test_alarm/test_main.cpp:660: test_delais_aux_bornes_acceptes	[PASSED]
+        test/test_alarm/test_main.cpp:661: test_delais_hors_bornes_refuses	[PASSED]
+        test/test_alarm/test_main.cpp:662: test_delais_sauvegardes_hors_bornes_ignores	[PASSED]
+        test/test_alarm/test_main.cpp:663: test_regler_les_memes_delais_n_ecrit_rien	[PASSED]
+        test/test_alarm/test_main.cpp:664: test_regler_pendant_un_delai_vaut_pour_le_suivant	[PASSED]
+        test/test_alarm/test_main.cpp:665: test_sans_rappel_d_evenement	[PASSED]
+        test/test_alarm/test_main.cpp:617: test_contre_epreuve: Expected 1 Was 0	[FAILED]
+        Program received signal SIGHUP (Hangup)
+        ---------------- native:test_alarm [ERRORED] Took 0.60 seconds ----------------
+        
+        Processing test_event_queue in native environment
+        --------------------------------------------------------------------------------
+        Building...
+        Testing...
+        test/test_event_queue/test_main.cpp:121: test_casse_expres_dans_la_ci: casse expres : la copie publique doit etre rouge	[FAILED]
+        test/test_event_queue/test_main.cpp:186: test_rend_dans_l_ordre_une_fois_chacun	[PASSED]
+        test/test_event_queue/test_main.cpp:187: test_pleine_refuse_le_nouveau_et_garde_les_anciens	[PASSED]
+        test/test_event_queue/test_main.cpp:188: test_se_lit_sans_retirer_du_plus_ancien_au_plus_recent	[PASSED]
+        test/test_event_queue/test_main.cpp:189: test_un_redemarrage_sans_coupure_garde_ce_qui_attend	[PASSED]
+        test/test_event_queue/test_main.cpp:190: test_une_mise_sous_tension_vide_la_file	[PASSED]
+        test/test_event_queue/test_main.cpp:191: test_une_memoire_illisible_vide_la_file	[PASSED]
+        test/test_event_queue/test_main.cpp:192: test_un_nom_trop_long_est_coupe	[PASSED]
+        test/test_event_queue/test_main.cpp:193: test_le_plus_ancien_ne_sort_qu_avec_son_rang	[PASSED]
+        test/test_event_queue/test_main.cpp:194: test_pleine_pushLatest_oublie_le_plus_ancien_et_saute_son_rang	[PASSED]
+        test/test_event_queue/test_main.cpp:195: test_serie_et_rangs_passent_un_redemarrage_et_changent_apres_une_coupure	[PASSED]
+        Program received signal SIGHUP (Hangup)
+        ------------- native:test_event_queue [ERRORED] Took 0.51 seconds -------------
+        
+        =================================== SUMMARY ===================================
+        Environment    Test              Status    Duration
+        -------------  ----------------  --------  ------------
+        native         test_web_access   PASSED    00:00:00.617
+        native         test_server_link  PASSED    00:00:00.753
+        native         test_alarm        ERRORED   00:00:00.603
+        native         test_event_queue  ERRORED   00:00:00.515
+        
+        ============ 93 test cases: 2 failed, 89 succeeded in 00:00:02.488 ============
+        Saved JUnit report to the /tmp/tmpl2m5s2bd/tests.xml
+  verify.cpp.banc                    ok
+  verify.cpp.guide                   ok
+  verify.cpp.liaison                 ok
+  verify.cpp.serveur-debian-13       ok
+  verify.cpp.proxy                   ok
+
+ECHEC — 1 contrôle(s) : verify.cpp.tests
