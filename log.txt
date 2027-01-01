@@ -1,0 +1,32 @@
+  … verify.python.lint : python3 -m compileall -q -x '(^|/)(\.git|\.venv|venv|node_modules)/' . — 0,3 s
+  … verify.python.tests : python3 -m unittest discover -s tests -t . -q — 2,1 s
+  … verify.cpp.build : python3 tools/verif/cpp/verifie.py firmware — 93,4 s
+  … verify.cpp.tests : python3 tools/verif/cpp/verifie.py tests — 11,0 s
+  … verify.cpp.banc : tools/verif/host-b10/run.sh — 12,7 s
+  … verify.cpp.guide : python3 tools/verif/essais/verifie_guide.py — 0,2 s
+  … verify.cpp.liaison : PYTHONPATH="${VERIF_DIR:-$HOME/.cache/alarme-verif}/serveur-ubuntu-24.04" python3 tools/verif/mqtt/essai.py — 51,3 s
+  … verify.cpp.serveur-debian-13 : PYTHONPATH="${VERIF_DIR:-$HOME/.cache/alarme-verif}/serveur-debian-13" python3 tools/verif/mqtt/essai.py programme programme_tue — 19,6 s
+  … verify.cpp.proxy : V="${VERIF_DIR:-$HOME/.cache/alarme-verif}" && PYTHONPATH="$V/serveur-ubuntu-24.04" python3 tools/verif/proxy/essai.py "$V/caddy-2.6.2/caddy" "$V/caddy-2.10.2/caddy" — 20,0 s
+  … total des étapes lancées : 210,5 s
+auto-test du socle non joué : ce moteur a déjà passé dans la copie
+socle 0.7.4 — étapes de la copie publique
+
+  verify.python.format               indisponible
+      ? capacité absente : aucun formateur dans la bibliothèque standard ; un projet qui adopte ruff ou black le déclare ici — remplacement : relecture du diff, et `lint` (compilation de chaque fichier)
+  verify.python.lint                 ok
+  verify.python.build                indisponible
+      ? capacité absente : langage interprété : pas de compilation séparée — remplacement : capacité `lint` (compileall)
+  verify.python.tests                ok
+  verify.cpp.format                  indisponible
+      ? capacité absente : aucun style C++ écrit pour ce projet — remplacement : relecture du diff
+  verify.cpp.lint                    indisponible
+      ? capacité absente : aucun analyseur C++ dans ce projet — remplacement : `tests`, `banc` et `liaison`, compilés avec -Wall -Wextra ; `banc` passe aussi sous ThreadSanitizer
+  verify.cpp.build                   ok
+  verify.cpp.tests                   ok
+  verify.cpp.banc                    ok
+  verify.cpp.guide                   ok
+  verify.cpp.liaison                 ok
+  verify.cpp.serveur-debian-13       ok
+  verify.cpp.proxy                   ok
+
+TOUT PASSE
