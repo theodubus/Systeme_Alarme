@@ -1,0 +1,9 @@
+# Le site de l'alarme, à ajouter au Caddyfile du mini PC, avec son vrai nom (ADR-0011)
+alarme.exemple.fr {
+	reverse_proxy 127.0.0.1:18831 {
+		# Retient une requête jusqu'à ce qu'elle soit entière. Sans cela, une centaine de requêtes laissées inachevées, sans mot de
+		# passe, empêchent les téléphones connectés de désarmer. 8KB : plus que la plus longue requête que lise le serveur.
+		# Caddy 2.6 (Ubuntu 24.04) refuse cette ligne : y mettre à la place buffer_requests, puis max_buffer_size 8KB
+		request_buffers 8KB
+	}
+}

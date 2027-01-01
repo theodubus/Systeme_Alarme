@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<title>Alarme</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/page.css">
+<script src="/page.js" defer></script>
+</head>
+<body>
+<main>
+<h1>Alarme</h1>
+<p id="notice" role="alert"></p>
+<section id="now" aria-label="Maintenant">
+<div id="shown" role="status"><p id="dated"></p><p id="state">Chargement…</p></div>
+<p id="wait" hidden><span id="why"></span> <strong id="left"></strong><progress id="bar" aria-label="Temps restant"></progress></p>
+<button id="act" type="button" hidden></button>
+<p id="said" role="status"></p>
+<form id="keyform" autocomplete="off" hidden>
+<label for="key">Clé des ordres</label>
+<p id="keyhelp">Elle arme et désarme l'alarme. Colle-la une fois : ce téléphone la garde, sans pouvoir la remontrer. Elle est dans le fichier cle-des-ordres du mini PC.</p>
+<input id="key" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="keyhelp" required>
+<button>Garder cette clé</button>
+</form>
+</section>
+<details id="delays" hidden>
+<summary>Délais : <span id="set"></span></summary>
+<form id="delayform" autocomplete="off">
+<label for="exit">Pour sortir, en secondes</label>
+<p id="exithelp">Après l'armement, le temps de sortir sans déclencher. De 0 à 120.</p>
+<input id="exit" type="number" inputmode="numeric" min="0" max="9999" aria-describedby="exithelp" required>
+<label for="entry">Pour désarmer en rentrant, en secondes</label>
+<p id="entryhelp">Entre le premier mouvement et l'alerte. De 10 à 120.</p>
+<input id="entry" type="number" inputmode="numeric" min="0" max="9999" aria-describedby="entryhelp" required>
+<button>Changer les délais</button>
+</form>
+<p id="changed" role="status"></p>
+</details>
+<section aria-labelledby="past">
+<h2 id="past">Historique</h2>
+<div id="periods" role="group" aria-label="Période">
+<button type="button" data-days="1" aria-pressed="true">24 h</button>
+<button type="button" data-days="7" aria-pressed="false">7 jours</button>
+<button type="button" data-days="30" aria-pressed="false">30 jours</button>
+<button type="button" data-days="0" aria-pressed="false">Tout</button>
+</div>
+<p id="title"></p>
+<svg id="line" role="img" height="36"><defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="8"/></pattern></defs><g id="bands"></g></svg>
+<div id="ticks" aria-hidden="true"></div>
+<ul id="legend" aria-hidden="true"><li class="calm">Armée</li><li class="motion">Mouvement</li><li class="alert">Alerte</li><li class="off">Désarmée</li><li class="unknown">Inconnu</li></ul>
+<div id="events"></div>
+<button id="more" type="button" hidden>Plus ancien</button>
+</section>
+<footer><span id="access"></span> <button id="rekey" type="button" hidden>Changer la clé de ce téléphone</button></footer>
+<noscript><p>Cette page a besoin de JavaScript.</p></noscript>
+</main>
+</body>
+</html>

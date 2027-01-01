@@ -1,0 +1,7 @@
+// Copier ce fichier en WiFiConfig.h et renseigner les identifiants WiFi
+// WiFiConfig.h est dans .gitignore : ne jamais le committer
+
+#pragma once
+
+#define WIFI_SSID     "mon-reseau"
+#define WIFI_PASSWORD "mon-mot-de-passe"

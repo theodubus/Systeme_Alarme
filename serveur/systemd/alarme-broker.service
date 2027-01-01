@@ -1,0 +1,22 @@
+# Le broker de l'alarme, préparé par mosquitto/prepare.sh. L'installer : serveur/README.md
+[Unit]
+Description=Broker MQTT de l'alarme
+After=network.target
+# Il réessaie toujours, au lieu de renoncer après cinq échecs
+StartLimitIntervalSec=0
+
+[Service]
+User=mosquitto
+ExecStart=/usr/sbin/mosquitto -c /var/lib/alarme-broker/mosquitto.conf
+Restart=always
+RestartSec=2
+ProtectSystem=strict
+ReadWritePaths=/var/lib/alarme-broker/donnees
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

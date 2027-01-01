@@ -1,0 +1,30 @@
+# Le serveur de l'alarme (ADR-0010). L'installer : serveur/README.md
+[Unit]
+Description=Serveur de l'alarme
+Wants=alarme-broker.service
+After=network.target alarme-broker.service
+# Il réessaie toujours, au lieu de renoncer après cinq échecs
+StartLimitIntervalSec=0
+
+[Service]
+User=alarme
+WorkingDirectory=/opt/alarme/serveur
+ExecStart=/usr/bin/python3 -m alarme /var/lib/alarme servir
+Restart=always
+RestartSec=2
+# Il n'écrit que ses données : une faille d'ici ne change ni la page, ni les autres sites
+StateDirectory=alarme
+StateDirectoryMode=0700
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+CapabilityBoundingSet=
+# Et ne parle qu'à cette machine : au broker, et à Caddy qui l'appelle
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target

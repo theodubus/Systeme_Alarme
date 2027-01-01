@@ -1,0 +1,19 @@
+// Le lien avec le serveur du mini PC. Sans ce fichier, l'alarme marche comme avant, sans serveur
+// Copier ce fichier en MqttConfig.h et renseigner ses valeurs ; serveur/mosquitto/prepare.sh l'écrit tout seul, avec
+// des secrets tirés au hasard
+// MqttConfig.h est dans .gitignore : ne jamais le committer
+
+#define MQTT_HOST     "192.168.1.20"   // adresse du mini PC dans la maison ; vide : pas de liaison
+#define MQTT_PORT     8883
+#define MQTT_USER     "alarme"
+#define MQTT_PASSWORD "changeme"
+
+// Signe les ordres (armer, désarmer) : 64 chiffres hexadécimaux, que le broker ne doit jamais connaître. Vide : l'ESP32
+// envoie son état et ses événements, et refuse tout ordre
+#define MQTT_ORDER_KEY ""
+
+// Le certificat du broker : l'ESP32 n'accepte que lui
+#define MQTT_BROKER_CERT \
+  "-----BEGIN CERTIFICATE-----\n" \
+  "...\n" \
+  "-----END CERTIFICATE-----\n"

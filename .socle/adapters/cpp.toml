@@ -1,0 +1,116 @@
+# Adaptateur propre à ce projet : C++ (PlatformIO, Unity, bancs sur hôte).
+#
+# Posé dans `.socle/adapters/` par l'installeur, à côté de celui de Python, puis protégé : le changer exige une validation humaine.
+# Il lance tout ce que lançait `.github/workflows/firmware.yml`, y compris les essais du serveur, écrits en Python : ce sont les étapes
+# de ce projet, et l'adaptateur Python, maintenu par le socle, reste tel quel. Une étape `fast` tourne aussi à la fin de chaque tour
+# de l'agent.
+
+language = "cpp"
+name = "C++ (PlatformIO, Unity, bancs sur hôte)"
+maintained = false
+sources = [
+  "src/**/*.cpp", "src/**/*.h", "lib/**/*.cpp", "lib/**/*.h", "include/**/*.h", "test/**/*.cpp", "test/**/*.h",
+  "tools/verif/**/*.cpp", "tools/verif/**/*.h", "tools/verif/**/*.hpp",
+]
+
+# Étapes ajoutées au workflow de CI avant le socle (indentation YAML de six).
+ci_setup = """
+      - name: Outils du C++, du broker et du proxy
+        run: tools/verif/cpp/outils.sh
+"""
+
+[capabilities.format]
+absent = "aucun style C++ écrit pour ce projet"
+replacement = "relecture du diff"
+
+[capabilities.lint]
+absent = "aucun analyseur C++ dans ce projet"
+replacement = "`tests`, `banc` et `liaison`, compilés avec -Wall -Wextra ; `banc` passe aussi sous ThreadSanitizer"
+
+[capabilities.build]
+# `pio run` : le firmware normal, puis celui d'essais. Échoue, en le disant, là où PlatformIO ne répond pas.
+command = "python3 tools/verif/cpp/verifie.py firmware"
+timeout = 1800
+
+[capabilities.tests]
+# Les tests Unity de `test/`, et leur contre-épreuve. PlatformIO, exigé en CI ; ailleurs, g++ et Unity s'il ne répond pas.
+command = "python3 tools/verif/cpp/verifie.py tests"
+fast = true
+timeout = 900
+
+[capabilities.mutation]
+absent = "le socle ne lit aucun outil de mutation du C++"
+replacement = "la contre-épreuve de `tests`, à chaque passage, et le rejeu de chaque correctif sur son commit d'avant"
+
+[capabilities.coverage]
+absent = "signal secondaire, jamais un garde-fou"
+replacement = "la contre-épreuve de `tests`"
+
+[capabilities.regression]
+# Un correctif se prouve par une suite Unity, ou par un scénario du banc : ces fichiers sont posés sur le commit d'avant.
+command = "python3 tools/verif/cpp/verifie.py tests {test_args}"
+test_arg = "{file}"
+test_paths = ["test/**/*.cpp", "test/**/*.h", "tools/verif/host-b10/**"]
+timeout = 300
+# Une compilation cassée sur le commit d'avant : le test y échoue pour une autre raison que le défaut corrigé.
+load_error = '(?m)^\S+:\d+:\d+: (?:fatal )?error: .*$|undefined reference to|^ECHEC non lance'
+
+[[steps]]
+# Le vrai src/main.cpp et le vrai serveur web sur un Arduino simulé, et le module partagé entre des fils.
+name = "banc"
+command = "tools/verif/host-b10/run.sh"
+fast = true
+timeout = 600
+
+[[steps]]
+name = "guide"
+command = "python3 tools/verif/essais/verifie_guide.py"
+fast = true
+
+[[steps]]
+# Le vrai firmware et le vrai serveur du mini PC contre un vrai Mosquitto, avec les paquets Python d'Ubuntu 24.04.
+name = "liaison"
+command = 'PYTHONPATH="${VERIF_DIR:-$HOME/.cache/alarme-verif}/serveur-ubuntu-24.04" python3 tools/verif/mqtt/essai.py'
+timeout = 900
+
+[[steps]]
+# Le serveur du mini PC avec les paquets, plus récents, de Debian 13.
+name = "serveur-debian-13"
+command = 'PYTHONPATH="${VERIF_DIR:-$HOME/.cache/alarme-verif}/serveur-debian-13" python3 tools/verif/mqtt/essai.py programme programme_tue'
+timeout = 900
+
+[[steps]]
+# Le serveur du mini PC derrière deux vrais Caddy, celui d'Ubuntu 24.04 et un récent.
+name = "proxy"
+command = 'V="${VERIF_DIR:-$HOME/.cache/alarme-verif}" && PYTHONPATH="$V/serveur-ubuntu-24.04" python3 tools/verif/proxy/essai.py "$V/caddy-2.6.2/caddy" "$V/caddy-2.10.2/caddy"'
+timeout = 600
+
+[code]
+# Le code dont une fonction publique, ajoutée ou modifiée, doit être nommée par un test ou par le banc. `page.h` est la page web, en
+# JavaScript ; une fonction `static` est privée à son fichier.
+paths = ["src/**/*.cpp", "src/**/*.h", "lib/**/*.cpp", "lib/**/*.h"]
+exclude = ["lib/HttpServer/page.h", "lib/HttpServer/cert.h"]
+private = '^\s*static\b'
+
+[tests]
+# Les suites Unity, et les programmes du banc : un seul de ces fichiers oublié dans la copie publique l'arrête.
+paths = ["test/**/*.cpp", "test/**/*.h", "tools/verif/host-b10/*.cpp"]
+# Une définition : un type, un nom, une parenthèse, et pas de `;` au bout ; ou un constructeur, `Classe::Classe(`.
+function = '^(?!\s*(?:[:,]|(?:return|else|case|using|typedef|delete|new|throw|if|for|while|switch)\b))\s*(?:(?:[\w:<>,*&\[\]]+\s+)+[*&]*(?:\w+::)*(~?\w+)|(?:\w+::)*(\w+)::~?\2)\s*\((?!.*;\s*(?://.*)?$)'
+comment = '^\s*//'
+block_comment = '''/\*[\s\S]*?\*/'''
+line_comment = '//.*$'
+# Sur une seule ligne : l'apostrophe d'un commentaire français n'ouvre pas une chaîne jusqu'à la suivante.
+strings = '''"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+\''''
+marker_name = '^test_'
+block = "braces"
+# Celles d'Unity, et la macro du projet qui les enveloppe, `EXPECT_STR(…)`. Une aide, `expectEvents({…})`, porte aussi des valeurs attendues.
+assertion = '\bTEST_(?:ASSERT|FAIL)\w*|\bEXPECT_\w+\s*\('
+expected = '\bTEST_(?:ASSERT|FAIL)\w*|\b(?:EXPECT_|expect)\w*\s*\('
+ignore = '\bTEST_IGNORE(?:_MESSAGE)?\b|^\s*#\s*if\s+0\b'
+ignore_reason = 'TEST_IGNORE_MESSAGE\(\s*"[^"]{3,}"|^\s*#\s*if\s+0\s*//\s*\S.{2,}'
+tautology = [
+  '\bTEST_ASSERT_EQUAL\w*\(\s*([^,()]+(?:\([^()]*\))?)\s*,\s*\1\s*[,)]',
+  '\bTEST_ASSERT(?:_TRUE)?(?:_MESSAGE)?\(\s*(?:true|1)\s*[,)]',
+  '\bTEST_ASSERT_FALSE(?:_MESSAGE)?\(\s*(?:false|0)\s*[,)]',
+]

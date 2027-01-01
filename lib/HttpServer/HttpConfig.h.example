@@ -1,0 +1,9 @@
+// Copier ce fichier en HttpConfig.h et choisir les mots de passe : la page de l'ESP32 en demande un, une fois par téléphone
+// HttpConfig.h est dans .gitignore
+
+// L'habituel, qui ouvre de partout : 12 caractères au moins, puisqu'il sert peut-être depuis Internet
+#define HTTP_PASSWORD "changeme"
+
+// Facultatif : un second, plus simple, qui n'ouvre que depuis le réseau de la maison. 6 caractères au moins, tirés au
+// hasard : une date de naissance se devine. Vide, il n'y en a pas
+#define HTTP_LOCAL_PASSWORD ""

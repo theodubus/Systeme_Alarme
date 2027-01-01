@@ -1,0 +1,12 @@
+# L'ESP32 dit son état, et ne lit que les ordres. Il n'a pas à en donner
+user alarme
+topic write alarme/state
+topic write alarme/event
+topic write alarme/presence
+topic write alarme/reply
+topic read alarme/order
+
+# Le serveur lit tout, et n'écrit que des ordres. L'ESP32 vérifie leur signature : ce droit ne suffit pas à désarmer
+user serveur
+topic read alarme/#
+topic write alarme/order
